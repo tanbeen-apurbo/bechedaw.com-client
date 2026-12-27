@@ -37,7 +37,7 @@ Bechedaw.com gives communities a trusted, searchable marketplace instead of frag
 - Register (Buy or Sell role selection) and Login pages with validation, inline error messages and password rules.
 - **Google Sign-In / Sign up:** “Continue with Google” button on Login and Register pages. It performs a full-page redirect to the backend (`/api/v1/auth/google`), completes OAuth via Better Auth/Google, and returns to `/auth/google/callback#token=...`, where the client stores the JWT, refreshes the user and redirects to the right dashboard. Google sign-up creates a buyer account.
 - Session persisted in `localStorage` (`bechedaw_token`) and resolved via `GET /auth/me`; survives reloads and payment redirects.
-- Buyer dashboard: overview, My Orders, Order Details (timeline, pay/retry/cancel, mark delivered, review, receipt download), Wishlist, My Reviews, Become a Seller application, Profile settings, Notifications.
+- Buyer dashboard: overview, My Orders, Order Details (timeline, pay/retry/cancel, mark delivered, review), Wishlist, My Reviews, Become a Seller application, Profile settings, Notifications.
 - Image uploads (profile photo, listing photos, seller NID/document) are sent to the backend which uploads them to ImgBB.
 - In-app notifications and toast feedback for success/error operations.
 - Bechedaw Assistant floating chat widget backed by the server-side AI endpoint, with loading indicators and real listing recommendations.
@@ -163,7 +163,7 @@ Private dashboard routes require authentication and the correct role; unauthenti
 All image upload forms send multipart `FormData` to the backend, which uploads images to ImgBB and stores the resulting CDN URLs:
 - Profile photo (`register`, profile settings) → `profileImage`
 - Listing photos (`components/dashboard/listing-form.tsx`) → `images` (URLs and/or file files, up to 5)
-- Seller NID/document (`become-seller`, `/dashboard/user/become-seller`) → `nidOrDocument` (JPG/PNG/WebP/GIF)
+- Seller NID/document (`/become-seller`) → `nidOrDocument` (JPG/PNG/WebP/GIF)
 
 ---
 
@@ -182,6 +182,7 @@ All image upload forms send multipart `FormData` to the backend, which uploads i
 - Google OAuth requires the backend's redirect URI (`https://bechedaw-backend-virid.vercel.app/api/auth/callback/google`) to be registered in Google Cloud Console for the configured OAuth client.
 - ImgBB uploads depend on a valid, activated ImgBB API key on the backend (the configured key returned ImgBB error code `103` during testing — activate the ImgBB account or replace `IMGBB_API_KEY`).
 - Stripe payment success/cancel pages depend on the backend Stripe configuration and the backend `WEB_URL` being set to this client's live URL.
+- A downloadable PDF receipt/invoice is not implemented (optional assignment feature); order details show the full payment summary instead.
 - Automated unit/integration test suites are not included.
 
 ---
