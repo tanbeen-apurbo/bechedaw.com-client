@@ -102,9 +102,9 @@ export default function BecomeSellerPage() {
     const selected = event.target.files?.[0] ?? null;
     event.target.value = "";
     if (!selected) return;
-    const allowed = ["image/jpeg", "image/png", "image/webp", "image/gif", "application/pdf"];
+    const allowed = ["image/jpeg", "image/png", "image/webp", "image/gif"];
     if (!allowed.includes(selected.type)) {
-      setFormError("Document must be a JPG, PNG, WebP, GIF image or a PDF file.");
+      setFormError("Document must be a JPG, PNG, WebP or GIF image.");
       return;
     }
     if (selected.size > 5 * 1024 * 1024) {
@@ -412,14 +412,14 @@ export default function BecomeSellerPage() {
                             NID or supporting document
                           </Label>
                           <p className="mb-3 text-xs leading-5 text-muted">
-                            Upload a clear photo or PDF of your National ID, trade licence or other supporting document
-                            (max 5 MB). This is only visible to admins.
+                            Upload a clear photo (JPG, PNG, WebP or GIF, max 5 MB) of your National ID, trade licence or
+                            other supporting document. This is only visible to admins.
                           </p>
                           <input
                             ref={fileInputRef}
                             id="seller-document"
                             type="file"
-                            accept="image/jpeg,image/png,image/webp,image/gif,application/pdf"
+                            accept="image/jpeg,image/png,image/webp,image/gif"
                             onChange={handleFile}
                             className="sr-only"
                           />

@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Next.js build output and caches
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local env files (keep names-only example)
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel
+
+# Logs
+*.log
+npm-debug.log*

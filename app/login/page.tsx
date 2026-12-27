@@ -19,10 +19,21 @@ import { useToast } from "@/context/toast-context";
 import { getErrorMessage } from "@/lib/api";
 import { safeNextPath } from "@/lib/format";
 import { BrandLogo } from "@/components/layout/brand-logo";
+import { GoogleSignInButton } from "@/components/auth/google-button";
 import { Button } from "@/components/ui/button";
 import { InlineAlert } from "@/components/ui/empty-state";
 import { FieldError, Input, Label } from "@/components/ui/field";
 import { PageLoader } from "@/components/ui/spinner";
+
+const OAUTH_ERROR_MESSAGES: Record<string, string> = {
+  google: "Google sign-in could not be completed. Please try again.",
+  google_suspended: "Your account has been suspended. Please contact support.",
+  google_not_configured: "Google sign-in is not configured on the server yet.",
+  access_denied: "Google sign-in was cancelled.",
+  state_mismatch: "Your Google sign-in session expired. Please try again.",
+  state_not_found: "Your Google sign-in session expired. Please try again.",
+  invalid_callback_request: "Google sign-in returned an invalid response. Please try again.",
+};
 
 const DEMO_ACCOUNTS = [
   { label: "Buyer", email: "buyer@bechedaw.com", password: "Buyer@123" },
@@ -43,6 +54,11 @@ function LoginContent() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  const oauthErrorParam = searchParams.get("error");
+  const oauthError = oauthErrorParam
+    ? OAUTH_ERROR_MESSAGES[oauthErrorParam] ?? OAUTH_ERROR_MESSAGES.google
+    : null;
 
   const destination = user ? safeNextPath(nextParam, dashboardPathForUser(user)) : "/";
 
@@ -107,7 +123,22 @@ function LoginContent() {
             Track orders, manage listings, save favourites and chat with Bechedaw Assistant.
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-7 space-y-4" noValidate>
+          {oauthError && (
+            <div className="mt-6">
+              <InlineAlert tone="error">{oauthError}</InlineAlert>
+            </div>
+          )}
+
+          <div className="mt-6">
+            <GoogleSignInButton next={nextParam} />
+            <div className="my-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-wide text-muted">
+              <span className="h-px flex-1 bg-line" aria-hidden="true" />
+              or continue with email
+              <span className="h-px flex-1 bg-line" aria-hidden="true" />
+            </div>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             {formError && <InlineAlert tone="error">{formError}</InlineAlert>}
 
             <div>

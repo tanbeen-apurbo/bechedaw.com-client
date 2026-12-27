@@ -20,6 +20,7 @@ import { useToast } from "@/context/toast-context";
 import { getErrorMessage } from "@/lib/api";
 import { safeNextPath } from "@/lib/format";
 import { BrandLogo } from "@/components/layout/brand-logo";
+import { GoogleSignInButton } from "@/components/auth/google-button";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { InlineAlert } from "@/components/ui/empty-state";
@@ -170,7 +171,20 @@ function RegisterContent() {
             It takes less than a minute. Choose how you want to use the marketplace.
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-7 space-y-5" noValidate>
+          <div className="mt-7">
+            <GoogleSignInButton next={nextParam} label="Sign up with Google" />
+            <p className="mt-2 text-center text-xs leading-5 text-muted">
+              Google sign-up creates a buyer account. To sell, register with email and choose &ldquo;I want to
+              sell&rdquo;.
+            </p>
+            <div className="my-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-wide text-muted">
+              <span className="h-px flex-1 bg-line" aria-hidden="true" />
+              or register with email
+              <span className="h-px flex-1 bg-line" aria-hidden="true" />
+            </div>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-5" noValidate>
             {formError && <InlineAlert tone="error">{formError}</InlineAlert>}
 
             {/* Role selection */}

@@ -7,6 +7,17 @@ export const API_BASE = (
 /** Origin that serves uploaded files (the API host without the /api/v1 suffix). */
 export const API_ORIGIN = API_BASE.replace(/\/api\/v1$/, "");
 
+/**
+ * Backend URL that starts the Google OAuth flow through Better Auth.
+ * It is a full-page navigation (not fetch) so the OAuth state cookie and
+ * Google redirects work reliably across origins.
+ */
+export function googleAuthStartUrl(next?: string | null): string {
+  const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : undefined;
+  const query = safeNext ? `?next=${encodeURIComponent(safeNext)}` : "";
+  return `${API_BASE}/auth/google${query}`;
+}
+
 export const TOKEN_KEY = "bechedaw_token";
 
 export function getToken(): string | null {
